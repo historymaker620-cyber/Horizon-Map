@@ -1,0 +1,394 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStringList(listVal, maxItems) {
+      return listVal is list &&
+             listVal.size() <= maxItems &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 150 &&
+             isValidStringList(data.skills, 100) &&
+             isValidStringList(data.neededSkills, 100) &&
+             data.goals is string && data.goals.size() <= 1000 &&
+             isValidStringList(data.completedCourses, 100) &&
+             data.xp is int && data.xp >= 0 && data.xp <= 10000000 &&
+             data.streak is int && data.streak >= 0 && data.streak <= 100000 &&
+             isValidStringList(data.unlockedBadges, 50) &&
+             isValidStringList(data.completedStepKeys, 500) &&
+             (!('targetCareer' in data) || (data.targetCareer is string && data.targetCareer.size() <= 150)) &&
+             (!('experienceLevel' in data) || (data.experienceLevel is string && data.experienceLevel.size() <= 50)) &&
+             (!('subscriptionTier' in data) || (data.subscriptionTier is string && data.subscriptionTier in ['FREE', 'PRO'])) &&
+             (!('lastReadinessScore' in data) || (data.lastReadinessScore is int && data.lastReadinessScore >= 0 && data.lastReadinessScore <= 100)) &&
+             (!('verifiedSkills' in data) || isValidStringList(data.verifiedSkills, 100)) &&
+             (!('onboardingCompleted' in data) || data.onboardingCompleted is bool) &&
+             (!('entitlementPlan' in data) || (data.entitlementPlan is string && data.entitlementPlan in ['FREE', 'PRO_MONTHLY', 'PRO_ANNUAL'])) &&
+             (!('hasCareerReportAccess' in data) || data.hasCareerReportAccess is bool) &&
+             (!('billingStatus' in data) || (data.billingStatus is string && data.billingStatus in ['NONE', 'ACTIVE', 'PENDING', 'RESTORED', 'EXPIRED', 'UNAVAILABLE', 'ERROR', 'LOCAL_PREVIEW'])) &&
+             (!('entitlementSource' in data) || (data.entitlementSource is string && data.entitlementSource in ['NONE', 'GOOGLE_PLAY', 'BACKEND_VERIFIED', 'LOCAL_PREVIEW'])) &&
+             (!('usagePeriodKey' in data) || (data.usagePeriodKey is string && data.usagePeriodKey.size() >= 4 && data.usagePeriodKey.size() <= 12)) &&
+             (!('careerAnalysesUsed' in data) || (data.careerAnalysesUsed is int && data.careerAnalysesUsed >= 0 && data.careerAnalysesUsed <= 100000)) &&
+             (!('aiAdvisorUsed' in data) || (data.aiAdvisorUsed is int && data.aiAdvisorUsed >= 0 && data.aiAdvisorUsed <= 100000)) &&
+             (!('jobAnalysesUsed' in data) || (data.jobAnalysesUsed is int && data.jobAnalysesUsed >= 0 && data.jobAnalysesUsed <= 100000)) &&
+             (!('weeklyCheckInOptIn' in data) || data.weeklyCheckInOptIn is bool) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidExpedition(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.currentRole is string && data.currentRole.size() >= 1 && data.currentRole.size() <= 150 &&
+             data.targetRole is string && data.targetRole.size() >= 1 && data.targetRole.size() <= 150 &&
+             data.experienceLevel is string && data.experienceLevel.size() >= 1 && data.experienceLevel.size() <= 50 &&
+             data.matchPercentage is number && data.matchPercentage >= 0 && data.matchPercentage <= 100 &&
+             (!('readinessScore' in data) || (data.readinessScore is number && data.readinessScore >= 0 && data.readinessScore <= 100)) &&
+             (!('analysisType' in data) || (data.analysisType is string && data.analysisType.size() <= 50)) &&
+             isValidStringList(data.matchedSkills, 100) &&
+             isValidStringList(data.missingSkills, 100) &&
+             isValidStringList(data.bonusSkills, 100) &&
+             data.fieldNotes is string && data.fieldNotes.size() <= 10000 &&
+             data.roadmap is list && data.roadmap.size() <= 30 &&
+             (data.roadmap.size() == 0 || data.roadmap[0] is map) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidProject(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 180 &&
+             data.summary is string && data.summary.size() <= 2000 &&
+             data.difficulty is string && data.difficulty.size() >= 1 && data.difficulty.size() <= 40 &&
+             isValidStringList(data.skillsDemonstrated, 30) &&
+             isValidStringList(data.technologies, 30) &&
+             data.repoOrDemoUrl is string && data.repoOrDemoUrl.size() <= 500 &&
+             data.targetCareer is string && data.targetCareer.size() <= 150 &&
+             data.status is string && data.status in ['Completed', 'In Progress'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidSavedRole(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.roleId is string && data.roleId.size() >= 1 && data.roleId.size() <= 128 &&
+             data.roleTitle is string && data.roleTitle.size() >= 1 && data.roleTitle.size() <= 150 &&
+             data.sector is string && data.sector.size() >= 1 && data.sector.size() <= 100 &&
+             data.notes is string && data.notes.size() <= 1000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidJobAnalysis(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 150 &&
+             data.companyName is string && data.companyName.size() <= 150 &&
+             data.alignmentScore is number && data.alignmentScore >= 0 && data.alignmentScore <= 100 &&
+             isValidStringList(data.matchedSkills, 100) &&
+             isValidStringList(data.missingSkills, 100) &&
+             isValidStringList(data.preferredSkills, 100) &&
+             data.experienceExpectation is string && data.experienceExpectation.size() <= 200 &&
+             isValidStringList(data.prepPlan, 30) &&
+             data.analysisKind is string && data.analysisKind in ['job_description', 'resume_report'] &&
+             data.summary is string && data.summary.size() <= 6000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidApplication(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.jobTitle is string && data.jobTitle.size() >= 1 && data.jobTitle.size() <= 150 &&
+             data.companyName is string && data.companyName.size() <= 150 &&
+             data.stage is string && data.stage in ['Targeting', 'Applied', 'Screening', 'Interview', 'Offer', 'Archived'] &&
+             data.alignmentScore is number && data.alignmentScore >= 0 && data.alignmentScore <= 100 &&
+             data.notes is string && data.notes.size() <= 2000 &&
+             data.nextAction is string && data.nextAction.size() <= 300 &&
+             data.linkedJobAnalysisId is string && data.linkedJobAnalysisId.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidProgressSnapshot(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId.size() <= 128 &&
+             data.readinessScore is int && data.readinessScore >= 0 && data.readinessScore <= 100 &&
+             data.targetCareer is string && data.targetCareer.size() >= 1 && data.targetCareer.size() <= 150 &&
+             data.skillsCount is int && data.skillsCount >= 0 && data.skillsCount <= 500 &&
+             data.verifiedSkillsCount is int && data.verifiedSkillsCount >= 0 && data.verifiedSkillsCount <= 500 &&
+             data.projectsCount is int && data.projectsCount >= 0 && data.projectsCount <= 500 &&
+             data.completedStepsCount is int && data.completedStepsCount >= 0 && data.completedStepsCount <= 1000 &&
+             data.triggerEvent is string && data.triggerEvent.size() >= 1 && data.triggerEvent.size() <= 180 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'email', 'skills', 'neededSkills',
+                         'goals', 'completedCourses', 'xp', 'streak',
+                         'unlockedBadges', 'completedStepKeys', 'createdAt', 'updatedAt'
+                       ]) &&
+                        incoming().keys().hasOnly([
+                         'userId', 'name', 'email', 'skills', 'neededSkills',
+                         'goals', 'completedCourses', 'xp', 'streak',
+                         'unlockedBadges', 'completedStepKeys',
+                         'targetCareer', 'experienceLevel', 'subscriptionTier', 'lastReadinessScore',
+                         'verifiedSkills', 'onboardingCompleted',
+                         'entitlementPlan', 'hasCareerReportAccess', 'billingStatus', 'entitlementSource',
+                         'usagePeriodKey', 'careerAnalysesUsed', 'aiAdvisorUsed', 'jobAnalysesUsed',
+                         'weeklyCheckInOptIn',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'email', 'skills', 'neededSkills',
+                         'goals', 'completedCourses', 'xp', 'streak',
+                         'unlockedBadges', 'completedStepKeys',
+                         'targetCareer', 'experienceLevel', 'subscriptionTier', 'lastReadinessScore',
+                         'verifiedSkills', 'onboardingCompleted',
+                         'entitlementPlan', 'hasCareerReportAccess', 'billingStatus', 'entitlementSource',
+                         'usagePeriodKey', 'careerAnalysesUsed', 'aiAdvisorUsed', 'jobAnalysesUsed',
+                         'weeklyCheckInOptIn',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /expeditions/{expeditionId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(expeditionId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(expeditionId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'currentRole', 'targetRole', 'experienceLevel',
+                           'matchPercentage', 'matchedSkills', 'missingSkills',
+                           'bonusSkills', 'fieldNotes', 'roadmap', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'currentRole', 'targetRole', 'experienceLevel',
+                           'matchPercentage', 'readinessScore', 'analysisType',
+                           'matchedSkills', 'missingSkills',
+                           'bonusSkills', 'fieldNotes', 'roadmap', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidExpedition(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(expeditionId) &&
+                         isValidExpedition(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'currentRole', 'targetRole', 'experienceLevel',
+                           'matchPercentage', 'readinessScore', 'analysisType',
+                           'matchedSkills', 'missingSkills',
+                           'bonusSkills', 'fieldNotes', 'roadmap', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(expeditionId);
+      }
+
+      match /projects/{projectId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'summary', 'difficulty',
+                           'skillsDemonstrated', 'technologies', 'repoOrDemoUrl',
+                           'targetCareer', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'summary', 'difficulty',
+                           'skillsDemonstrated', 'technologies', 'repoOrDemoUrl',
+                           'targetCareer', 'status', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidProject(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(projectId) &&
+                         isValidProject(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'summary', 'difficulty', 'skillsDemonstrated',
+                           'technologies', 'repoOrDemoUrl', 'targetCareer', 'status', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(projectId);
+      }
+
+      match /saved_roles/{roleId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(roleId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(roleId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'roleId', 'roleTitle', 'sector', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'roleId', 'roleTitle', 'sector', 'notes', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSavedRole(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(roleId) &&
+                         isValidSavedRole(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'roleId', 'roleTitle', 'sector', 'notes', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(roleId);
+      }
+
+      match /job_analyses/{analysisId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(analysisId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(analysisId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'jobTitle', 'companyName', 'alignmentScore',
+                           'matchedSkills', 'missingSkills', 'preferredSkills',
+                           'experienceExpectation', 'prepPlan', 'analysisKind', 'summary',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'jobTitle', 'companyName', 'alignmentScore',
+                           'matchedSkills', 'missingSkills', 'preferredSkills',
+                           'experienceExpectation', 'prepPlan', 'analysisKind', 'summary',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidJobAnalysis(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(analysisId) &&
+                         isValidJobAnalysis(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'jobTitle', 'companyName', 'alignmentScore',
+                           'matchedSkills', 'missingSkills', 'preferredSkills',
+                           'experienceExpectation', 'prepPlan', 'analysisKind', 'summary', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(analysisId);
+      }
+
+      match /applications/{applicationId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(applicationId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(applicationId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'jobTitle', 'companyName', 'stage',
+                           'alignmentScore', 'notes', 'nextAction', 'linkedJobAnalysisId',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'jobTitle', 'companyName', 'stage',
+                           'alignmentScore', 'notes', 'nextAction', 'linkedJobAnalysisId',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidApplication(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(applicationId) &&
+                         isValidApplication(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'jobTitle', 'companyName', 'stage', 'alignmentScore',
+                           'notes', 'nextAction', 'linkedJobAnalysisId', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(applicationId);
+      }
+
+      match /progress_history/{entryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(entryId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'readinessScore', 'targetCareer', 'skillsCount',
+                           'verifiedSkillsCount', 'projectsCount', 'completedStepsCount',
+                           'triggerEvent', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'readinessScore', 'targetCareer', 'skillsCount',
+                           'verifiedSkillsCount', 'projectsCount', 'completedStepsCount',
+                           'triggerEvent', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidProgressSnapshot(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(entryId) &&
+                         isValidProgressSnapshot(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'readinessScore', 'targetCareer', 'skillsCount',
+                           'verifiedSkillsCount', 'projectsCount', 'completedStepsCount',
+                           'triggerEvent', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
+      }
+    }
+  }
+}

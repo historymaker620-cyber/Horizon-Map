@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="horizon_bg_main">#FFF9FAFB</color>
+    <color name="horizon_card_white">#FFFFFFFF</color>
+    <color name="horizon_text_primary">#FF333333</color>
+    <color name="horizon_text_secondary">#FF6B7280</color>
+    <color name="horizon_accent_blue">#FF3B82F6</color>
+    <color name="horizon_surface_secondary">#FFF3F4F6</color>
+    <color name="horizon_border">#FFE5E7EB</color>
+    <color name="horizon_status_positive">#FF10B981</color>
+    <color name="horizon_status_error">#FFEF4444</color>
+    <color name="horizon_disabled">#FFD1D5DB</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

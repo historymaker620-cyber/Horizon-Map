@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-horizonm-8c054da6-cb3e-418b-8b7f-1efeace3a233</string>
+    <string name="recaptcha_site_key" translatable="false">6Lf8CyAuAAAAAJ_5b3mlh6R1bzQVxU6EbqF6gUpS</string>
+</resources>

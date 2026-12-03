@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated explorer profile, skills, destination role, career goals, readiness snapshot, tier, milestones, and roadmap step progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "skills": { "type": "array" },
+        "neededSkills": { "type": "array" },
+        "goals": { "type": "string" },
+        "completedCourses": { "type": "array" },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "unlockedBadges": { "type": "array" },
+        "completedStepKeys": { "type": "array" },
+        "targetCareer": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "subscriptionTier": { "type": "string" },
+        "lastReadinessScore": { "type": "integer" },
+        "verifiedSkills": { "type": "array" },
+        "onboardingCompleted": { "type": "boolean" },
+        "entitlementPlan": { "type": "string" },
+        "hasCareerReportAccess": { "type": "boolean" },
+        "billingStatus": { "type": "string" },
+        "entitlementSource": { "type": "string" },
+        "usagePeriodKey": { "type": "string" },
+        "careerAnalysesUsed": { "type": "integer" },
+        "aiAdvisorUsed": { "type": "integer" },
+        "jobAnalysesUsed": { "type": "integer" },
+        "weeklyCheckInOptIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "skills",
+        "neededSkills",
+        "goals",
+        "completedCourses",
+        "xp",
+        "streak",
+        "unlockedBadges",
+        "completedStepKeys",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Expedition": {
+      "title": "Expedition",
+      "description": "Saved career gap analysis, personalized roadmap, and readiness snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "currentRole": { "type": "string" },
+        "targetRole": { "type": "string" },
+        "experienceLevel": { "type": "string" },
+        "matchPercentage": { "type": "number" },
+        "readinessScore": { "type": "number" },
+        "analysisType": { "type": "string" },
+        "matchedSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "bonusSkills": { "type": "array" },
+        "fieldNotes": { "type": "string" },
+        "roadmap": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "currentRole",
+        "targetRole",
+        "experienceLevel",
+        "matchPercentage",
+        "matchedSkills",
+        "missingSkills",
+        "bonusSkills",
+        "fieldNotes",
+        "roadmap",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "description": "Completed or active technical portfolio project demonstrating career skills.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "skillsDemonstrated": { "type": "array" },
+        "technologies": { "type": "array" },
+        "repoOrDemoUrl": { "type": "string" },
+        "targetCareer": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "summary",
+        "difficulty",
+        "skillsDemonstrated",
+        "technologies",
+        "repoOrDemoUrl",
+        "targetCareer",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedRole": {
+      "title": "SavedRole",
+      "description": "Market Oasis technical role saved to the user's career watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roleId": { "type": "string" },
+        "roleTitle": { "type": "string" },
+        "sector": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "roleId",
+        "roleTitle",
+        "sector",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobAnalysis": {
+      "title": "JobAnalysis",
+      "description": "Saved job description alignment or resume intelligence report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "companyName": { "type": "string" },
+        "alignmentScore": { "type": "number" },
+        "matchedSkills": { "type": "array" },
+        "missingSkills": { "type": "array" },
+        "preferredSkills": { "type": "array" },
+        "experienceExpectation": { "type": "string" },
+        "prepPlan": { "type": "array" },
+        "analysisKind": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "jobTitle",
+        "companyName",
+        "alignmentScore",
+        "matchedSkills",
+        "missingSkills",
+        "preferredSkills",
+        "experienceExpectation",
+        "prepPlan",
+        "analysisKind",
+        "summary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ApplicationEntry": {
+      "title": "ApplicationEntry",
+      "description": "Tracked job application in the user's pipeline with stage, alignment score, notes, and next action.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "jobTitle": { "type": "string" },
+        "companyName": { "type": "string" },
+        "stage": { "type": "string" },
+        "alignmentScore": { "type": "number" },
+        "notes": { "type": "string" },
+        "nextAction": { "type": "string" },
+        "linkedJobAnalysisId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "jobTitle",
+        "companyName",
+        "stage",
+        "alignmentScore",
+        "notes",
+        "nextAction",
+        "linkedJobAnalysisId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgressSnapshot": {
+      "title": "ProgressSnapshot",
+      "description": "Recorded Career Readiness and milestone snapshot over time.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "readinessScore": { "type": "integer" },
+        "targetCareer": { "type": "string" },
+        "skillsCount": { "type": "integer" },
+        "verifiedSkillsCount": { "type": "integer" },
+        "projectsCount": { "type": "integer" },
+        "completedStepsCount": { "type": "integer" },
+        "triggerEvent": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "readinessScore",
+        "targetCareer",
+        "skillsCount",
+        "verifiedSkillsCount",
+        "projectsCount",
+        "completedStepsCount",
+        "triggerEvent",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user explorer profile and progress document owned strictly by {userId}."
+    },
+    "/users/{userId}/expeditions/{expeditionId}": {
+      "schema": { "$ref": "#/entities/Expedition" },
+      "description": "Saved career gap analyses and roadmaps owned strictly by {userId}."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Saved portfolio proof projects owned strictly by {userId}."
+    },
+    "/users/{userId}/saved_roles/{roleId}": {
+      "schema": { "$ref": "#/entities/SavedRole" },
+      "description": "Saved Market Oasis high-demand roles owned strictly by {userId}."
+    },
+    "/users/{userId}/job_analyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/JobAnalysis" },
+      "description": "Saved job description and resume analyses owned strictly by {userId}."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationEntry" },
+      "description": "Tracked job applications owned strictly by {userId}."
+    },
+    "/users/{userId}/progress_history/{entryId}": {
+      "schema": { "$ref": "#/entities/ProgressSnapshot" },
+      "description": "Chronological career readiness snapshots owned strictly by {userId}."
+    }
+  }
+}

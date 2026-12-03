@@ -1,0 +1,35 @@
+name: Android CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Check for accidental committed secrets
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z\-_]{20,}" app/src/main/ .env.example; then
+            echo "ERROR: Potential hardcoded API key detected."
+            exit 1
+          fi
+
+      - name: Run pure JVM production & logic unit tests
+        run: ./gradlew :app:testDebugUnitTest --tests "com.example.ExampleUnitTest" --tests "com.example.ThemeAndOnboardingTest" --tests "com.example.core.*" --tests "com.example.data.CareerReadinessCalculatorTest" --tests "com.example.data.MonetizationAndCalculatorTest" --tests "com.example.data.SkillGapLocalRepositoryTest" --tests "com.example.notifications.*"
+
+      - name: Compile Debug APK
+        run: ./gradlew :app:assembleDebug

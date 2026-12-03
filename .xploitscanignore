@@ -1,0 +1,16 @@
+# Non-secret public verification tokens, provisioned Firebase client config, and test fixtures
+
+# Public Firebase Android client configuration (not a private server secret)
+app/google-services.json
+
+# Public reCAPTCHA Enterprise site key and Firestore database ID required by Firebase App Check
+app/src/main/res/values/firebase_applet_config.xml
+
+# Firebase App Check SDK field and resource identifier constants (not credentials)
+app/src/main/java/com/example/firebase/AppCheckInit.kt
+
+# Synthetic credentials used strictly with local Firebase Auth/Firestore emulators in tests
+app/src/test/java/com/example/base/FirestoreEmulatorTestBase.kt
+
+# Debug-only signing keystore (never used for production Play Store signing)
+debug.keystore.base64

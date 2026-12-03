@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Horizon Map</string>
+    <string name="auth_title">Sign in to Horizon Map</string>
+    <string name="auth_subtitle">Authenticate with Google to sync your explorer profile, career roadmaps, and progress with Firebase.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="privacy_policy">Privacy Policy &amp; Data Notice</string>
+    <string name="delete_account">Delete Account &amp; Cloud Data</string>
+    <string name="view_plans">View Plans &amp; Upgrade</string>
+    <string name="restore_purchases">Restore Purchases</string>
+</resources>
