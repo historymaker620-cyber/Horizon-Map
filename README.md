@@ -1,273 +1,488 @@
-# Horizon Map
-
-**Technical Career Intelligence, Skill-Gap Analysis & Learning Roadmaps for Android**
-
-Horizon Map is a native Android application designed to help software engineers, technical professionals, and students make informed career decisions in a rapidly evolving technology landscape.
-
-Built with Kotlin and Jetpack Compose, Horizon Map combines career intelligence, skill-gap analysis, personalized learning roadmaps, AI-assisted career guidance, and technology market insights into a unified platform.
-
-The application supports career exploration across **37+ specialized IT and engineering roles**, helping users identify relevant opportunities, understand their skill gaps, and build a structured path toward their target career.
-
 <div align="center">
-
   <img src="app/src/main/res/drawable/app_logo.jpg" alt="Horizon Map logo" width="112" />
+
+  # Horizon Map
+
+  **Technical career intelligence, skill-gap analysis and learning roadmaps for Android.**
+
+  Know where you stand. See the gap. Close it with a plan.
 
   <p>
     <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" />
-    <img src="https://img.shields.io/badge/Language-Kotlin%202.2-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
-    <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-    <img src="https://img.shields.io/badge/Design-Material%203-757575?style=flat-square" alt="Material Design 3" />
-    <img src="https://img.shields.io/badge/Min%20SDK-24-informational?style=flat-square" alt="Minimum SDK 24" />
+    <img src="https://img.shields.io/badge/Kotlin-2.2-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+    <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+    <img src="https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20App%20Check-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase" />
+    <img src="https://img.shields.io/badge/Min%20SDK-24-informational?style=flat-square" alt="Min SDK 24" />
+    <img src="https://img.shields.io/badge/Architecture-MVVM-blueviolet?style=flat-square" alt="MVVM" />
+    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome" />
   </p>
 
+  <p>
+    <a href="#-quick-start"><b>Quick Start</b></a> ·
+    <a href="#-features"><b>Features</b></a> ·
+    <a href="#-architecture"><b>Architecture</b></a> ·
+    <a href="#-security--privacy"><b>Security</b></a> ·
+    <a href="#-roadmap"><b>Roadmap</b></a> ·
+    <a href="#-contributing"><b>Contributing</b></a>
+  </p>
 </div>
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Core Capabilities](#core-capabilities)
-  - [Atlas Command Center](#1-atlas-command-center)
-  - [Career Intelligence Engine](#2-career-intelligence-engine)
-  - [Learning Roadmaps and Skill Verification](#3-learning-roadmaps-and-skill-verification)
-  - [Ask Horizon AI and Mock Interviews](#4-ask-horizon-ai-and-mock-interviews)
-  - [Market Oasis and Market Monitoring](#5-market-oasis-and-market-monitoring)
-  - [Profile, Authentication, and Data Privacy](#6-profile-authentication-and-data-privacy)
-- [Architecture](#architecture)
-- [Technology Stack](#technology-stack)
-- [Project Structure](#project-structure)
-- [Security and Privacy](#security-and-privacy)
-- [Getting Started](#getting-started)
-- [Testing](#testing)
-- [Documentation](#documentation)
+- [Why Horizon Map](#-why-horizon-map)
+- [Screenshots](#-screenshots)
+- [Features](#-features)
+- [How It Works](#-how-it-works)
+- [Architecture](#-architecture)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Quick Start](#-quick-start)
+- [Configuration](#-configuration)
+- [Testing](#-testing)
+- [Security & Privacy](#-security--privacy)
+- [Roadmap](#-roadmap)
+- [FAQ](#-faq)
+- [Contributing](#-contributing)
+- [License](#-license)
 
 ---
 
-## Overview
+## 🧭 Why Horizon Map
 
-Career development is not simply about learning new technologies. It requires understanding where your existing skills fit, identifying the competencies required for your target role, and making consistent progress toward demonstrable technical proficiency.
+Switching into a new technical role usually means guessing: which skills matter, in what order, and whether you are actually ready to apply. Horizon Map replaces the guesswork with a measurable plan.
 
-Horizon Map addresses this challenge through an integrated career development workflow:
-
-**Discover → Analyze → Learn → Build → Verify → Progress**
-
-The platform brings together career discovery, competency analysis, personalized learning, practical project development, interview preparation, and market awareness.
-
-Rather than treating these as isolated tools, Horizon Map connects them through a unified career profile and progress-tracking experience.
-
----
-
-## Core Capabilities
-
-### 1. Atlas Command Center
-
-A centralized career dashboard that provides an overview of the user's current readiness, progress, and recommended next steps.
-
-- **Career Readiness Score:** A 0–100 score derived from six dimensions: foundational skills, target-role proficiency, verified competencies, portfolio projects, completed coursework, and market alignment.
-- **Recommended Next Action:** Identifies a high-impact learning or portfolio task, including estimated effort and potential readiness improvement.
-- **Career Application Readiness:** Evaluates alignment between a user's profile and a specific job opportunity.
-- **Goal Impact Simulator:** Explores how completing selected skills or projects could influence career readiness.
-- **Market Pulse:** Provides access to relevant technology industry developments.
-- **Saved Career Pipeline:** Keeps track of saved career opportunities and related progress.
-
-### 2. Career Intelligence Engine
-
-Tools for evaluating career options, understanding technical requirements, and identifying skill gaps.
-
-#### Skill-Gap Analysis
-
-- Compares existing skills against the requirements of 37+ technical and engineering roles.
-- Identifies missing competencies and prioritizes them by relevance.
-- Organizes skills according to prerequisite relationships.
-- Recommends curated learning resources for identified gaps.
-
-#### Career Discovery and Comparison
-
-- Ranks potential career destinations based on existing skills and experience.
-- Compares two career paths using skill overlap, estimated transition effort, and market outlook.
-- Helps users evaluate alternative career directions before committing to a learning plan.
-
-#### Resume Intelligence
-
-- Accepts PDF resumes or manually supplied resume bullet points.
-- Evaluates alignment with target-role requirements.
-- Identifies opportunities to improve clarity, technical relevance, and measurable impact.
-- Generates revised resume bullet points with stronger emphasis on quantified achievements.
-
-#### Job Description Analysis
-
-- Analyzes job postings to identify required and preferred competencies.
-- Compares job requirements against the user's current profile.
-- Generates a targeted preparation plan based on identified skill gaps.
-
-### 3. Learning Roadmaps and Skill Verification
-
-A structured progression system that connects learning activities with practical evidence of competency.
-
-**Learn → Build → Prove**
-
-- **Learn:** Complete recommended courses and technical learning activities.
-- **Build:** Develop portfolio projects that demonstrate applied knowledge.
-- **Prove:** Validate competencies through technical quizzes and assessments.
-
-The platform tracks learning progress, completed coursework, and portfolio deliverables while supporting competency verification before skills are marked as verified.
-
-### 4. Ask Horizon AI and Mock Interviews
-
-An AI-assisted career guidance and interview preparation experience.
-
-#### Career Advisor
-
-- Provides context-aware career guidance using the user's target role, existing skills, and recorded projects.
-- Supports streaming responses for interactive conversations.
-- Helps users understand technical concepts, evaluate career decisions, and plan their next steps.
-
-#### Mock Technical Interviews
-
-- Supports multi-turn interview sessions.
-- Covers technical, system design, and behavioral interview tracks.
-- Evaluates responses using structured scoring rubrics.
-- Provides a scorecard to help users identify areas for improvement.
-
-#### Resilient AI Gateway
-
-The AI integration layer incorporates:
-
-- Prompt-injection sanitization.
-- Per-user request rate limiting.
-- LRU-based response caching.
-- Automatic model failover.
-- Deterministic offline fallbacks.
-
-These mechanisms are designed to improve reliability, control request usage, and provide predictable behavior when AI services are unavailable.
-
-### 5. Market Oasis and Market Monitoring
-
-A dedicated space for exploring technology market opportunities and industry developments.
-
-- **High-Vacancy Technical Specializations:** Explore specialized engineering fields, their core technology stacks, compensation ranges, and curated learning resources.
-- **Market Signals:** Monitor relevant technology industry news and developments.
-- **Layoff Alerts:** Receive notifications about relevant workforce and industry changes.
-- **Background Monitoring:** Uses AndroidX WorkManager to schedule periodic market updates and notifications at approximately six-hour intervals.
-
-### 6. Profile, Authentication, and Data Privacy
-
-A user-centric profile and synchronization system designed to support authenticated access and control over personal data.
-
-- **Google Sign-In:** Authentication through Jetpack Credential Manager and Firebase Authentication.
-- **Cloud Synchronization:** Stores user-specific career profiles and progress in Cloud Firestore.
-- **Offline Access:** Uses Room to cache local application data.
-- **Profile Management:** Supports display photo updates through Android's system Photo Picker without requesting broad media-storage permissions.
-- **Privacy and Billing Disclosures:** Provides access to relevant privacy and subscription information within the application.
-- **Account Deletion:** Supports permanent account deletion and removal of associated cloud and local records.
+| Problem | What Horizon Map does |
+| :--- | :--- |
+| "What am I missing for this role?" | Compares your **verified** skills against 37+ technical career paths and ranks the gaps by priority. |
+| "Where do I start?" | Orders learning by prerequisites and recommends the single highest-impact next action. |
+| "Is my resume good enough?" | Runs ATS alignment checks and rewrites bullets with quantified impact. |
+| "Am I ready to apply?" | Scores readiness from 0 to 100 across six areas and matches you against real job descriptions. |
+| "Can I handle the interview?" | Runs multi-turn mock interviews with a rubric scorecard. |
 
 ---
 
-## Architecture
+## 📱 Screenshots
 
-Horizon Map follows a **Clean Architecture-inspired MVVM architecture**, separating presentation, business logic, and data access responsibilities.
+> Replace the placeholders below with real captures (recommended width: 240px).
 
-The application uses ViewModels and Kotlin StateFlow to manage UI state, while repository abstractions coordinate access to local and remote data sources.
+<div align="center">
 
-### Architectural Principles
+| Atlas Command Center | Skill Gap Analyst | Roadmap | Ask Horizon AI | Mock Interview |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/atlas.png" width="160" alt="Atlas" /> | <img src="docs/screenshots/skill-gap.png" width="160" alt="Skill gap" /> | <img src="docs/screenshots/roadmap.png" width="160" alt="Roadmap" /> | <img src="docs/screenshots/chat.png" width="160" alt="Chat" /> | <img src="docs/screenshots/interview.png" width="160" alt="Interview" /> |
 
-- **Separation of concerns:** UI components, domain logic, and data operations have distinct responsibilities.
-- **Unidirectional state flow:** ViewModels expose observable state to Compose screens.
-- **Repository abstraction:** Data access is isolated from presentation and business logic.
-- **Offline-first support:** Room provides local persistence and caching alongside cloud-backed data.
-- **Centralized AI integration:** AI requests are routed through a dedicated gateway rather than being distributed across individual screens.
-- **Background execution:** WorkManager handles scheduled tasks independently of the application's foreground lifecycle.
+</div>
 
-### High-Level Architecture
+---
 
-```text
-┌──────────────────────────────────────────────┐
-│            Presentation Layer                │
-│                                              │
-│       Jetpack Compose + Material 3           │
-│                   ↓                          │
-│          ViewModels + StateFlow              │
-└──────────────────────┬───────────────────────┘
-                       ↓
-┌──────────────────────────────────────────────┐
-│               Domain Layer                   │
-│                                              │
-│      Career Analysis & Domain Calculators     │
-│      Skill-Gap Analysis & Readiness Logic     │
-└──────────────────────┬───────────────────────┘
-                       ↓
-┌──────────────────────────────────────────────┐
-│                 Data Layer                   │
-│                                              │
-│           Repository Implementations         │
-│                  ↙       ↘                   │
-│          Room Database   Cloud Firestore     │
-└──────────────────────────────────────────────┘
+## ✨ Features
 
-┌──────────────────────────────────────────────┐
-│              Supporting Services             │
-│                                              │
-│   Firebase Authentication / App Check        │
-│   AI Gateway / Firebase AI Logic             │
-│   WorkManager / Notifications                │
-│   Google Play Billing                        │
-└──────────────────────────────────────────────┘
+Expand any section for details.
+
+<details open>
+<summary><b>🎯 Atlas Command Center</b> — your career dashboard</summary>
+
+<br />
+
+- **6-area Career Readiness Score (0–100):** foundational skills, target-role depth, verified competencies, portfolio projects, completed coursework and market alignment.
+- **Recommended Next Action:** the single highest-impact learning or portfolio step, with estimated effort and expected readiness lift.
+- **Career Tools:** *Am I Ready?* application checks, *Goal Impact Simulator*, *Market Pulse* and your saved pipeline.
+
+</details>
+
+<details>
+<summary><b>🔍 Career Analysis Engine</b></summary>
+
+<br />
+
+- **Skill Gap Analyst:** verified skills vs. 37+ roles, with prerequisite ordering, priority tiers and curated resources.
+- **Career Discovery:** ranks best-fit destinations from your current stack and experience level.
+- **Compare Careers:** side-by-side skill overlap, transition effort and market outlook for two target roles.
+- **Resume Intelligence:** upload a PDF or paste bullets for ATS alignment checks and quantified rewrites.
+- **Job Description Matcher:** splits required from preferred competencies and generates a tailored prep plan.
+
+</details>
+
+<details>
+<summary><b>🗺️ Dynamic Roadmap & Verification</b></summary>
+
+<br />
+
+- **Learn → Build → Prove:** track courses, technical quizzes and portfolio deliverables in one phased plan.
+- **Skill Verification Quizzes:** a skill is marked verified on your profile only after you pass its quiz.
+
+</details>
+
+<details>
+<summary><b>🤖 Ask Horizon AI & Mock Interviews</b></summary>
+
+<br />
+
+- **Career Advisor Chat:** streaming, context-aware guidance based on your target role, skills and logged projects.
+- **Mock Technical Interviews:** multi-turn drills across technical, system design and behavioral tracks, ending in a rubric scorecard.
+- **Resilient AI Gateway:** prompt-injection sanitization, per-user rate limiting, LRU response caching, automatic model failover and deterministic offline fallbacks.
+
+</details>
+
+<details>
+<summary><b>📈 Market Oasis & Automated Alerts</b></summary>
+
+<br />
+
+- **High-Vacancy Tech Frontiers:** scarce-supply specializations with compensation ranges, core stacks and curated courses.
+- **Market Signals & Layoff Alerts:** live industry news plus background notifications via `WorkManager` (roughly every 6 hours).
+
+</details>
+
+<details>
+<summary><b>👤 Explorer Profile & Privacy</b></summary>
+
+<br />
+
+- **Google Sign-In & Cloud Sync:** Jetpack Credential Manager + Firebase Auth, strict per-user Firestore isolation, Room offline cache.
+- **Full data control:** change your photo with the zero-permission Android Photo Picker, review privacy and billing disclosures in-app, or permanently delete your account and all cloud and local records.
+
+</details>
+
+---
+
+## 🔄 How It Works
+
+```mermaid
+flowchart LR
+    A[Sign in with Google] --> B[Set target role and current skills]
+    B --> C[Skill Gap Analyst]
+    C --> D[Personalized roadmap<br/>Learn → Build → Prove]
+    D --> E[Verification quizzes]
+    E --> F[Readiness Score updates]
+    F --> G{Ready?}
+    G -- No --> C
+    G -- Yes --> H[JD Matcher, Resume Intelligence<br/>and Mock Interviews]
+    H --> I[Apply with confidence]
 ```
 
 ---
 
-## Technology Stack
+## 🏗️ Architecture
 
-| Layer | Technologies |
-|---|---|
-| Language | Kotlin |
-| UI | Jetpack Compose, Material Design 3 |
-| Typography | Satoshi, bundled locally |
-| Architecture | MVVM, Clean Repository Pattern, StateFlow |
-| Authentication | Firebase Authentication, Jetpack Credential Manager |
-| Cloud Data | Cloud Firestore |
-| Application Security | Firebase App Check, Firestore Security Rules |
-| AI Integration | Firebase AI Logic, Gemini, structured JSON outputs, streaming |
-| Local Persistence | Room, SQLite, KSP |
-| Background Processing | AndroidX WorkManager |
-| Networking | OkHttp, HTTPS-enforced connections |
-| Monetization | Google Play Billing Library |
-| Testing | JUnit-based JVM unit tests |
+Horizon Map follows **MVVM** with a clean repository layer. UI state flows down as `StateFlow`; user events flow up as ViewModel calls.
+
+```mermaid
+flowchart TB
+    subgraph UI["UI layer (Jetpack Compose)"]
+        S[Screens and components]
+        VM[ViewModel<br/>StateFlow]
+    end
+
+    subgraph Domain["Data / domain layer"]
+        CALC[Domain calculators<br/>readiness, gaps, roadmap]
+        REPO[Repositories]
+    end
+
+    subgraph Core["Core services"]
+        GW[AI Gateway]
+        SEC[Security guards<br/>prompt sanitizer]
+        RL[Rate limiter]
+        CACHE[LRU cache]
+        CB[Circuit breaker<br/>and model failover]
+    end
+
+    subgraph Storage["Persistence"]
+        ROOM[(Room<br/>offline cache)]
+        FS[(Cloud Firestore<br/>per-user isolation)]
+    end
+
+    S --> VM --> REPO
+    REPO --> CALC
+    REPO --> ROOM
+    REPO --> FS
+    REPO --> GW
+    GW --> SEC --> RL --> CACHE --> CB
+    CB --> GEMINI[[Firebase AI Logic<br/>Gemini]]
+```
+
+### AI Gateway request path
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant VM as ViewModel
+    participant GW as AI Gateway
+    participant G as Gemini
+
+    U->>VM: Prompt
+    VM->>GW: Request
+    GW->>GW: Sanitize (prompt-injection guard)
+    GW->>GW: Rate limit (per user)
+    alt Cache hit
+        GW-->>VM: Cached response
+    else Cache miss
+        GW->>G: Primary model
+        alt Primary fails
+            GW->>G: Fallback model
+        end
+        alt All models fail
+            GW-->>VM: Deterministic offline fallback
+        else Success
+            G-->>GW: Streamed or structured JSON
+            GW-->>VM: Response and cache write
+        end
+    end
+    VM-->>U: Updated UI state
+```
+
+<details>
+<summary><b>Design decisions</b></summary>
+
+<br />
+
+| Decision | Rationale |
+| :--- | :--- |
+| Single AI gateway | One choke point for sanitization, quotas, caching and failover instead of scattered calls. |
+| Deterministic offline fallbacks | Core flows stay usable without network or model availability. |
+| Pure-Kotlin domain calculators | Scoring logic is testable on the JVM with no Android dependencies. |
+| Room as offline cache, Firestore as source of truth | Fast startup and offline reads without compromising sync. |
+| Zero-trust Firestore rules | Every read and write is scoped to the authenticated user. |
+
+</details>
 
 ---
 
-## Project Structure
+## 🧰 Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Language** | Kotlin 2.2 |
+| **UI** | Jetpack Compose + Material Design 3 |
+| **Typography** | Satoshi (bundled locally) |
+| **Architecture** | MVVM (`ViewModel` + `StateFlow`), repository pattern |
+| **Auth & cloud** | Firebase Authentication, Cloud Firestore, Firebase App Check, Jetpack Credential Manager |
+| **AI** | Firebase AI Logic (Gemini), structured JSON output and streaming |
+| **Local storage** | Room (SQLite, KSP) |
+| **Background work** | AndroidX WorkManager |
+| **Networking** | OkHttp (HTTPS enforced) |
+| **Monetization** | Google Play Billing Library (`billing-ktx`) |
+
+---
+
+## 📂 Project Structure
 
 ```text
-Horizon-Map/
 ├── app/
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/example/
-│       │   │   ├── auth/          # Authentication and Credential Manager
-│       │   │   ├── billing/       # Play Billing and verification contracts
-│       │   │   ├── core/          # AI gateway, caching, rate limiting,
-│       │   │   │                 # failover and security guards
-│       │   │   ├── data/          # Domain calculators, repositories,
-│       │   │   │                 # Room DAOs and Firestore integration
-│       │   │   ├── firebase/      # Firebase App Check initialization
-│       │   │   ├── ui/            # Compose screens, components,
-│       │   │   │                 # theme, ViewModels and notifications
-│       │   │   └── MainActivity.kt
-│       │   └── res/               # Resources, fonts, strings,
-│       │                           # adaptive icons and security config
-│       └── test/                  # JVM unit tests
-├── docs/                          # Security and operational documentation
-├── firestore.rules                # Firestore access-control rules
-└── gradle/
-    └── libs.versions.toml         # Centralized dependency versions
+│   ├── src/main/
+│   │   ├── java/com/example/
+│   │   │   ├── auth/        # Credential Manager and Firebase Auth helpers
+│   │   │   ├── billing/     # Play Billing manager and verifier contract
+│   │   │   ├── core/        # AI gateway, rate limiter, cache, circuit breaker, security guards
+│   │   │   ├── data/        # Domain calculators, Firestore repositories, Room DAOs
+│   │   │   ├── firebase/    # Firebase App Check initializer
+│   │   │   ├── ui/          # Compose screens, components, theme, ViewModel, notifications
+│   │   │   └── MainActivity.kt
+│   │   └── res/             # Adaptive icons, Satoshi fonts, strings, network security config
+│   └── src/test/            # Pure-JVM unit test suites
+├── docs/                    # Security and operational runbooks
+├── firestore.rules          # Zero-trust per-user Firestore security rules
+└── gradle/libs.versions.toml  # Version catalog
 ```
 
 ---
 
-## Security and Privacy
+## 🚀 Quick Start
 
-Security and privacy are treated as core application concerns.
+### Prerequisites
 
-H
+| Requirement | Version |
+| :--- | :--- |
+| Android Studio | Latest stable (Koala or newer recommended) |
+| JDK | 17 |
+| Android SDK | Min 24, compile and target as set in `app/build.gradle.kts` |
+| Firebase project | With Auth, Firestore, App Check and AI Logic enabled |
+
+### 1. Clone
+
+```bash
+git clone https://github.com/<your-username>/horizon-map.git
+cd horizon-map
+```
+
+### 2. Add Firebase config
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Add an Android app with your application ID.
+3. Enable **Google** as a sign-in provider under Authentication.
+4. Download `google-services.json` and place it at `app/google-services.json`.
+5. Add your debug SHA-1 and SHA-256 fingerprints:
+
+```bash
+./gradlew signingReport
+```
+
+### 3. Deploy Firestore rules
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+### 4. Build and run
+
+```bash
+./gradlew assembleDebug
+./gradlew installDebug
+```
+
+Or open the project in Android Studio and press **Run ▶**.
+
+<details>
+<summary><b>Troubleshooting</b></summary>
+
+<br />
+
+| Symptom | Likely cause and fix |
+| :--- | :--- |
+| Google Sign-In fails with a developer error | SHA-1 or SHA-256 missing in Firebase. Re-run `./gradlew signingReport` and add both. |
+| `google-services.json` not found | File must be at `app/google-services.json`. |
+| AI responses always use fallback text | Firebase AI Logic is not enabled or App Check is rejecting the debug build. Register the debug App Check token in the console. |
+| Firestore permission denied | Rules not deployed, or the user is not authenticated. |
+
+</details>
+
+---
+
+## ⚙️ Configuration
+
+| Item | Location | Notes |
+| :--- | :--- | :--- |
+| Firebase config | `app/google-services.json` | Never commit production credentials to public forks. |
+| Version catalog | `gradle/libs.versions.toml` | Single place to bump dependency versions. |
+| Network policy | `res/xml/network_security_config.xml` | Cleartext traffic is disabled. |
+| Firestore rules | `firestore.rules` | Deploy with the Firebase CLI. |
+| Background alerts | `WorkManager` periodic job | About every 6 hours; Android may batch it. |
+
+---
+
+## 🧪 Testing
+
+Domain logic lives in pure Kotlin, so the core suites run on the JVM without an emulator.
+
+```bash
+# Unit tests
+./gradlew testDebugUnitTest
+
+# Lint
+./gradlew lintDebug
+
+# Full verification
+./gradlew check
+```
+
+| Suite | Covers |
+| :--- | :--- |
+| Domain calculators | Readiness score, skill-gap ordering, roadmap generation |
+| AI gateway | Sanitization, rate limiting, cache eviction, failover, offline fallback |
+| Security guards | Prompt-injection patterns and input limits |
+
+---
+
+## 🔐 Security & Privacy
+
+Security is a design input here, not an afterthought.
+
+| Control | Implementation |
+| :--- | :--- |
+| Authentication | Jetpack Credential Manager + Firebase Auth (Google Sign-In) |
+| Authorization | Zero-trust `firestore.rules`: users can only access their own documents |
+| Attestation | Firebase App Check |
+| Transport | HTTPS-only via OkHttp and network security config |
+| AI abuse protection | Prompt-injection sanitization, per-user rate limits, circuit breaker |
+| Photo access | Android Photo Picker, no storage permissions requested |
+| Data deletion | In-app account deletion removes cloud and local records |
+| Billing | Play Billing with a verifier contract for server-side purchase validation |
+
+Operational and incident runbooks are in [`docs/`](docs/).
+
+**Found a vulnerability?** Please do not open a public issue. Email **security@your-domain.com** with details and reproduction steps; you will get an acknowledgement within 72 hours.
+
+---
+
+## 🛣️ Roadmap
+
+- [x] Career Readiness Score and Atlas dashboard
+- [x] Skill Gap Analyst, Career Discovery, Compare Careers
+- [x] Resume Intelligence and JD Matcher
+- [x] Mock interviews with rubric scorecards
+- [x] Market Pulse alerts via WorkManager
+- [x] Account deletion and data controls
+- [ ] Tablet and foldable adaptive layouts
+- [ ] Localization (more languages)
+- [ ] Instrumented UI tests and screenshot tests
+- [ ] CI pipeline (build, lint, unit tests on every PR)
+- [ ] Export roadmap as PDF
+- [ ] Wear OS progress glance
+
+Have an idea? [Open a feature request](../../issues/new?labels=enhancement).
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does the app work offline?</b></summary>
+
+<br />
+Yes, for cached data and the deterministic fallbacks. Live AI responses, market news and cloud sync need a connection.
+</details>
+
+<details>
+<summary><b>What happens to my data?</b></summary>
+
+<br />
+Data is isolated per user in Firestore and cached locally in Room. You can permanently delete your account and all associated records from inside the app.
+</details>
+
+<details>
+<summary><b>Why a single AI gateway?</b></summary>
+
+<br />
+It gives one place to enforce sanitization, quotas, caching and failover, so every AI feature gets the same protections.
+</details>
+
+<details>
+<summary><b>How is the readiness score calculated?</b></summary>
+
+<br />
+It combines six weighted areas: foundational skills, target-role depth, verified competencies, portfolio projects, completed coursework and market alignment. The calculators are pure Kotlin and unit tested.
+</details>
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository.
+2. Create a branch: `git checkout -b feat/short-description`
+3. Make your change and add tests where logic is involved.
+4. Run `./gradlew check`.
+5. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`).
+6. Open a pull request describing what changed and why.
+
+**Code guidelines**
+
+- Keep business logic in the data layer as pure Kotlin so it stays JVM-testable.
+- Route every AI call through the AI gateway.
+- Never log user content or tokens.
+- Follow the existing Compose and Material 3 patterns.
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License** (replace if different). See [`LICENSE`](LICENSE) for details.
+
+---
+
+<div align="center">
+  <sub>Built with Kotlin and Jetpack Compose. If Horizon Map helps you, consider giving the repo a ⭐</sub>
+</div>
